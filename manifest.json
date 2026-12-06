@@ -1,0 +1,9 @@
+{
+  "id": "dream-bookcase-bases",
+  "name": "Dream Bookcase for Bases",
+  "version": "0.1.0",
+  "minAppVersion": "1.10.0",
+  "description": "A floor-to-ceiling bookcase view for Obsidian Bases.",
+  "author": "Jing",
+  "isDesktopOnly": false
+}
