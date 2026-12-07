@@ -36,8 +36,6 @@ views:
     name: Bookcase
 ```
 
-Existing Base files that used the earlier view type continue to work.
-
 Books follow the Base's sort order. With no Base grouping, books appear on shelves by the year in `date finished`, with undated books on their own shelf. Use the Base's **Group** control to organize shelves by another property, such as genre. A group that exceeds one physical shelf continues on the next shelf under the same label. Missing titles use the note filename, and missing page counts use a medium spine width.
 
 Select a spine to inspect the cover and rating. Choose **Open book** to open the note. **Return to shelf**, clicking outside, or Escape closes the selection. Command or Control-click and middle-click open the note in a new tab. Right-click a spine to open Obsidian's file menu. The view respects your reduced motion setting.
