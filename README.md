@@ -6,7 +6,7 @@ An Obsidian Bases view that arranges your book notes on a floor-to-ceiling bookc
 
 ![Book selection showing its cover art, author, rating, and actions](assets/book-preview.png)
 
-[Watch the interaction demo](assets/bookcase-demo.mp4).
+![Looping demo of browsing the bookcase and opening a book](assets/bookcase-demo.gif)
 
 ## Requirements
 
