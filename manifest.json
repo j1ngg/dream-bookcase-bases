@@ -1,9 +1,9 @@
 {
-  "id": "dream-bookcase-bases",
-  "name": "Dream Bookcase for Bases",
+  "id": "oak-bookcase-bases",
+  "name": "Oak Bookcase for Bases",
   "version": "0.1.0",
   "minAppVersion": "1.10.0",
-  "description": "Display your book notes as a floor-to-ceiling bookcase in Bases.",
+  "description": "Display your book notes on a floor-to-ceiling oak bookcase in Bases.",
   "author": "Jing",
   "isDesktopOnly": true
 }
