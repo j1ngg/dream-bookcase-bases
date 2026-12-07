@@ -1,6 +1,7 @@
 const { BasesView, Plugin, Keymap, Menu } = require('obsidian');
 
-const VIEW_TYPE = 'dream-bookcase';
+const VIEW_TYPE = 'oak-bookcase';
+const LEGACY_VIEW_TYPE = 'dream-bookcase';
 const PALETTE = [
   ['#5e2d33', '#f5efe4'], ['#24483f', '#f5efe4'], ['#2b4566', '#f5efe4'],
   ['#a87538', '#1d1713'], ['#cfc6b0', '#1d1713'], ['#5f4570', '#f5efe4'],
@@ -211,11 +212,11 @@ function yearFor(view, entry) {
   return /^\d{4}/.test(date) ? date.slice(0, 4) : 'Undated';
 }
 
-class DreamBookcaseView extends BasesView {
-  constructor(controller, parentEl) {
+class OakBookcaseView extends BasesView {
+  constructor(controller, parentEl, type = VIEW_TYPE) {
     super(controller);
-    this.type = VIEW_TYPE;
-    this.root = parentEl.createDiv({ cls: 'dream-bookcase' });
+    this.type = type;
+    this.root = parentEl.createDiv({ cls: 'oak-bookcase' });
     this.hoverPopover = null;
     this.root.setCssProps({ ...WOOD_VARS, '--db-pull-z': `${PULL.z}px`, '--db-yaw': `${PULL.yaw}deg`, '--db-pivot': `${PULL.pivot}px`, '--db-lift': `${PULL.lift}px` });
     this.overlay = null;
@@ -237,20 +238,20 @@ class DreamBookcaseView extends BasesView {
   onDataUpdated() {
     const previousPreview = this.previewState;
     this.root.empty();
-    const room = this.root.createDiv({ cls: 'dream-bookcase-room' });
-    const header = room.createDiv({ cls: 'dream-bookcase-header' });
+    const room = this.root.createDiv({ cls: 'oak-bookcase-room' });
+    const header = room.createDiv({ cls: 'oak-bookcase-header' });
     const count = this.data?.groupedData?.reduce((n, group) => n + group.entries.length, 0) || 0;
-    header.createDiv({ cls: 'dream-bookcase-subtitle', text: `${count} ${count === 1 ? 'book' : 'books'}` });
+    header.createDiv({ cls: 'oak-bookcase-subtitle', text: `${count} ${count === 1 ? 'book' : 'books'}` });
 
     // Carcass: full-height stiles (case background), a capped top over a frieze
     // rail, fixed shelves between uprights, and a base rail between the stiles.
-    const caseEl = room.createDiv({ cls: 'dream-bookcase-case' });
-    const top = caseEl.createDiv({ cls: 'dream-bookcase-top', attr: { 'aria-hidden': 'true' } });
-    top.createDiv({ cls: 'dream-bookcase-top-cap' });
-    top.createDiv({ cls: 'dream-bookcase-top-bed' });
-    top.createDiv({ cls: 'dream-bookcase-top-rail' });
-    const interior = caseEl.createDiv({ cls: 'dream-bookcase-interior' });
-    caseEl.createDiv({ cls: 'dream-bookcase-base', attr: { 'aria-hidden': 'true' } });
+    const caseEl = room.createDiv({ cls: 'oak-bookcase-case' });
+    const top = caseEl.createDiv({ cls: 'oak-bookcase-top', attr: { 'aria-hidden': 'true' } });
+    top.createDiv({ cls: 'oak-bookcase-top-cap' });
+    top.createDiv({ cls: 'oak-bookcase-top-bed' });
+    top.createDiv({ cls: 'oak-bookcase-top-rail' });
+    const interior = caseEl.createDiv({ cls: 'oak-bookcase-interior' });
+    caseEl.createDiv({ cls: 'oak-bookcase-base', attr: { 'aria-hidden': 'true' } });
 
     const groups = this.data?.groupedData || [];
     const hasGrouping = groups.length > 1 || (groups.length === 1 && (typeof groups[0].hasKey === 'function' ? groups[0].hasKey() : Boolean(groups[0].key)));
@@ -259,7 +260,7 @@ class DreamBookcaseView extends BasesView {
       : this.groupByYear(groups.flatMap(group => group.entries));
 
     if (!shelves.length) {
-      interior.createDiv({ cls: 'dream-bookcase-empty', text: 'No books match this view. Check the Base filters.' });
+      interior.createDiv({ cls: 'oak-bookcase-empty', text: 'No books match this view. Check the Base filters.' });
       if (previousPreview) this.closePreview(false);
       return;
     }
@@ -269,18 +270,18 @@ class DreamBookcaseView extends BasesView {
     for (const shelf of shelves) {
       const rows = this.splitRows(shelf.entries, capacity);
       rows.forEach((entries, index) => {
-        const section = interior.createDiv({ cls: 'dream-bookcase-shelf-section' });
-        section.createDiv({ cls: 'dream-bookcase-shelf-label', text: shelf.label });
-        const books = section.createDiv({ cls: 'dream-bookcase-books' });
+        const section = interior.createDiv({ cls: 'oak-bookcase-shelf-section' });
+        section.createDiv({ cls: 'oak-bookcase-shelf-label', text: shelf.label });
+        const books = section.createDiv({ cls: 'oak-bookcase-books' });
         for (const entry of entries) this.renderBook(books, entry);
-        const board = section.createDiv({ cls: 'dream-bookcase-shelf-board', attr: { 'aria-hidden': 'true' } });
+        const board = section.createDiv({ cls: 'oak-bookcase-shelf-board', attr: { 'aria-hidden': 'true' } });
         // Each board is cut from a different part of the plank so the grain never repeats shelf to shelf.
         const grain = seeded(hashString(`${shelf.label}:${index}`));
         board.setCssProps({ '--db-grain-x': `${-Math.round(grain() * 900)}px`, '--db-grain-y': `${-Math.round(grain() * 180)}px` });
       });
     }
     if (previousPreview) {
-      const source = [...this.root.querySelectorAll('.dream-bookcase-book')].find(el => el.dataset.path === previousPreview.path);
+      const source = [...this.root.querySelectorAll('.oak-bookcase-book')].find(el => el.dataset.path === previousPreview.path);
       if (source) this.preview(previousPreview.entry, previousPreview.title, previousPreview.author, previousPreview.rating, previousPreview.color, source, previousPreview.image);
       else this.closePreview(false);
     }
@@ -321,41 +322,41 @@ class DreamBookcaseView extends BasesView {
     const artwork = coverUrl(this, entry);
     const look = bookLook(`${entry.file.path}|${title}`, width, Boolean(artwork));
     const book = parent.createEl('button', {
-      cls: `dream-bookcase-book ${width >= 40 ? 'dream-bookcase-book-wide' : 'dream-bookcase-book-narrow'}${artwork ? ' dream-bookcase-book-has-cover' : ''} dream-bookcase-bind-${look.binding}${look.rules ? ' dream-bookcase-has-rules' : ''}`,
+      cls: `oak-bookcase-book ${width >= 40 ? 'oak-bookcase-book-wide' : 'oak-bookcase-book-narrow'}${artwork ? ' oak-bookcase-book-has-cover' : ''} oak-bookcase-bind-${look.binding}${look.rules ? ' oak-bookcase-has-rules' : ''}`,
       attr: { type: 'button' }
     });
     book.dataset.path = entry.file.path;
     // A hidden text node gives the button its full accessible name without triggering either
     // the browser's title tooltip or Obsidian's aria-label hover tooltip.
-    book.createSpan({ cls: 'dream-bookcase-book-accessible-name', text: `View details for ${title}${author ? ` by ${author}` : ''}` });
+    book.createSpan({ cls: 'oak-bookcase-book-accessible-name', text: `View details for ${title}${author ? ` by ${author}` : ''}` });
     book.setCssProps({ '--db-spine-width': `${width}px`, ...look.vars, '--db-cloth': color });
     // Ink/scrim default: palette cloth for plain books, a dark wash for covers until sampled.
     book.dataset.ink = artwork ? 'light' : (accent === '#1d1713' ? 'dark' : 'light');
     book.setCssProps({ '--db-scrim': artwork ? 'rgb(12 10 9 / .38)' : 'rgb(0 0 0 / 0)' });
-    // The button is the fixed slot (stable hit area + focus target); .dream-bookcase-book-body is the
-    // physical book that slides out and swivels inside it. .dream-bookcase-book-slot darkens the vacated
+    // The button is the fixed slot (stable hit area + focus target); .oak-bookcase-book-body is the
+    // physical book that slides out and swivels inside it. .oak-bookcase-book-slot darkens the vacated
     // slot and casts the pulled book's shadow onto its right-hand neighbour.
-    book.createDiv({ cls: 'dream-bookcase-book-slot', attr: { 'aria-hidden': 'true' } });
-    const body = book.createDiv({ cls: 'dream-bookcase-book-body', attr: { 'aria-hidden': 'true' } });
-    const spine = body.createDiv({ cls: 'dream-bookcase-spine' });
+    book.createDiv({ cls: 'oak-bookcase-book-slot', attr: { 'aria-hidden': 'true' } });
+    const body = book.createDiv({ cls: 'oak-bookcase-book-body', attr: { 'aria-hidden': 'true' } });
+    const spine = body.createDiv({ cls: 'oak-bookcase-spine' });
     const artUrl = artwork ? `url("${artwork.replace(/"/g, '%22')}")` : '';
     if (artwork) {
-      const art = spine.createDiv({ cls: 'dream-bookcase-spine-art' });
+      const art = spine.createDiv({ cls: 'oak-bookcase-spine-art' });
       art.setCssProps({ '--db-art': artUrl });
       this.colorFromCover(artwork, book);
     }
-    spine.createDiv({ cls: 'dream-bookcase-spine-scrim' });
-    if (look.binding === 'leather' || look.rules) spine.createDiv({ cls: 'dream-bookcase-spine-bands' });
-    const titleWrap = spine.createDiv({ cls: 'dream-bookcase-spine-title' });
+    spine.createDiv({ cls: 'oak-bookcase-spine-scrim' });
+    if (look.binding === 'leather' || look.rules) spine.createDiv({ cls: 'oak-bookcase-spine-bands' });
+    const titleWrap = spine.createDiv({ cls: 'oak-bookcase-spine-title' });
     titleWrap.createSpan({ text: spineTitle(title) });
-    spine.createDiv({ cls: 'dream-bookcase-spine-glint' });
-    spine.createDiv({ cls: 'dream-bookcase-spine-light' });
+    spine.createDiv({ cls: 'oak-bookcase-spine-glint' });
+    spine.createDiv({ cls: 'oak-bookcase-spine-light' });
     // Rolled shoulder (30° and 60° facets) between spine face and front board.
-    body.createDiv({ cls: 'dream-bookcase-spine-shoulder dream-bookcase-shoulder-inner' });
-    body.createDiv({ cls: 'dream-bookcase-spine-shoulder dream-bookcase-shoulder-outer' });
+    body.createDiv({ cls: 'oak-bookcase-spine-shoulder oak-bookcase-shoulder-inner' });
+    body.createDiv({ cls: 'oak-bookcase-spine-shoulder oak-bookcase-shoulder-outer' });
     // Front board, hinged at the end of the shoulder and turned 90° back into the shelf. Only the
     // yaw on hover brings a sliver of it into view; it carries the real cover art when present.
-    const side = body.createDiv({ cls: 'dream-bookcase-cover-side' });
+    const side = body.createDiv({ cls: 'oak-bookcase-cover-side' });
     if (artwork) side.setCssProps({ '--db-art': artUrl });
     book.addEventListener('click', event => {
       if (event.button !== 0) return;
@@ -444,7 +445,7 @@ class DreamBookcaseView extends BasesView {
     this.previewState = { entry, path: entry.file.path, title, author, rating, color, image };
     this.returnFocus = source;
     const rect = source.getBoundingClientRect();
-    const overlay = this.root.createDiv({ cls: 'dream-bookcase-overlay' });
+    const overlay = this.root.createDiv({ cls: 'oak-bookcase-overlay' });
     this.overlay = overlay;
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
@@ -460,27 +461,27 @@ class DreamBookcaseView extends BasesView {
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
-    const scene = overlay.createDiv({ cls: 'dream-bookcase-selection' });
+    const scene = overlay.createDiv({ cls: 'oak-bookcase-selection' });
     scene.setCssProps({ '--db-cloth': color });
-    const book = scene.createDiv({ cls: 'dream-bookcase-selected-book' });
-    const cover = book.createDiv({ cls: 'dream-bookcase-selected-cover' });
+    const book = scene.createDiv({ cls: 'oak-bookcase-selected-book' });
+    const cover = book.createDiv({ cls: 'oak-bookcase-selected-cover' });
     if (image) cover.setCssProps({ '--db-cover-image': `linear-gradient(90deg, rgba(0,0,0,.28), transparent 14%), url("${image.replace(/"/g, '%22')}")` });
     else {
-      cover.createDiv({ cls: 'dream-bookcase-cover-title', text: title });
-      cover.createDiv({ cls: 'dream-bookcase-cover-author', text: author });
+      cover.createDiv({ cls: 'oak-bookcase-cover-title', text: title });
+      cover.createDiv({ cls: 'oak-bookcase-cover-author', text: author });
     }
-    const meta = scene.createDiv({ cls: 'dream-bookcase-selection-meta' });
-    meta.createDiv({ cls: 'dream-bookcase-selection-eyebrow', text: 'SELECTED VOLUME' });
+    const meta = scene.createDiv({ cls: 'oak-bookcase-selection-meta' });
+    meta.createDiv({ cls: 'oak-bookcase-selection-eyebrow', text: 'SELECTED VOLUME' });
     meta.createEl('h3', { text: title });
     if (author) meta.createEl('p', { text: author });
     if (rating && rating !== 'null') {
-      const row = meta.createDiv({ cls: 'dream-bookcase-selection-rating' });
+      const row = meta.createDiv({ cls: 'oak-bookcase-selection-rating' });
       row.createSpan({ text: 'YOUR RATING' });
       row.createEl('strong', { text: rating });
     }
-    const actions = meta.createDiv({ cls: 'dream-bookcase-selection-actions' });
-    const open = actions.createEl('button', { cls: 'dream-bookcase-open-note', text: 'Open book →', attr: { type: 'button' } });
-    const back = actions.createEl('button', { cls: 'dream-bookcase-return-shelf', text: 'Return to shelf', attr: { type: 'button' } });
+    const actions = meta.createDiv({ cls: 'oak-bookcase-selection-actions' });
+    const open = actions.createEl('button', { cls: 'oak-bookcase-open-note', text: 'Open book →', attr: { type: 'button' } });
+    const back = actions.createEl('button', { cls: 'oak-bookcase-return-shelf', text: 'Return to shelf', attr: { type: 'button' } });
     back.addEventListener('click', () => this.closePreview());
     open.addEventListener('click', () => {
       this.closePreview();
@@ -510,17 +511,24 @@ class DreamBookcaseView extends BasesView {
   onunload() { this.closePreview(); this.resizeObserver.disconnect(); }
 }
 
-module.exports = class DreamBookcasePlugin extends Plugin {
+module.exports = class OakBookcasePlugin extends Plugin {
   async onload() {
-    this.registerBasesView(VIEW_TYPE, {
-      name: 'Dream Bookcase',
+    const registration = {
+      name: 'Oak Bookcase for Bases',
       icon: 'library-big',
-      factory: (controller, containerEl) => new DreamBookcaseView(controller, containerEl),
+      factory: (controller, containerEl, type = VIEW_TYPE) => new OakBookcaseView(controller, containerEl, type),
       options: () => [
         ['Title', 'title', 'title'], ['Author', 'author', 'author'], ['Cover image', 'cover', 'cover image'],
         ['Page count', 'pages', 'pages'], ['Rating', 'rating', 'rating'], ['Finished date', 'date', 'date finished']
       ].map(([displayName, key, value]) => ({ type: 'property', displayName: `${displayName} property`, key: `${key}-property`, default: `note.${value}` }))
         .concat([{ type: 'toggle', displayName: 'Load remote cover images', key: 'allow-remote-covers', default: false }])
+    };
+    this.registerBasesView(VIEW_TYPE, registration);
+    // Keep existing .base files working after the view type was renamed.
+    this.registerBasesView(LEGACY_VIEW_TYPE, {
+      ...registration,
+      name: 'Oak Bookcase for Bases (existing views)',
+      factory: (controller, containerEl) => new OakBookcaseView(controller, containerEl, LEGACY_VIEW_TYPE)
     });
   }
 };
