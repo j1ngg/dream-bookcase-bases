@@ -1,7 +1,6 @@
 const { BasesView, Plugin, Keymap, Menu } = require('obsidian');
 
 const VIEW_TYPE = 'oak-bookcase';
-const LEGACY_VIEW_TYPE = 'dream-bookcase';
 const PALETTE = [
   ['#5e2d33', '#f5efe4'], ['#24483f', '#f5efe4'], ['#2b4566', '#f5efe4'],
   ['#a87538', '#1d1713'], ['#cfc6b0', '#1d1713'], ['#5f4570', '#f5efe4'],
@@ -213,9 +212,9 @@ function yearFor(view, entry) {
 }
 
 class OakBookcaseView extends BasesView {
-  constructor(controller, parentEl, type = VIEW_TYPE) {
+  constructor(controller, parentEl) {
     super(controller);
-    this.type = type;
+    this.type = VIEW_TYPE;
     this.root = parentEl.createDiv({ cls: 'oak-bookcase' });
     this.hoverPopover = null;
     this.root.setCssProps({ ...WOOD_VARS, '--db-pull-z': `${PULL.z}px`, '--db-yaw': `${PULL.yaw}deg`, '--db-pivot': `${PULL.pivot}px`, '--db-lift': `${PULL.lift}px` });
@@ -513,22 +512,15 @@ class OakBookcaseView extends BasesView {
 
 module.exports = class OakBookcasePlugin extends Plugin {
   async onload() {
-    const registration = {
+    this.registerBasesView(VIEW_TYPE, {
       name: 'Oak Bookcase for Bases',
       icon: 'library-big',
-      factory: (controller, containerEl, type = VIEW_TYPE) => new OakBookcaseView(controller, containerEl, type),
+      factory: (controller, containerEl) => new OakBookcaseView(controller, containerEl),
       options: () => [
         ['Title', 'title', 'title'], ['Author', 'author', 'author'], ['Cover image', 'cover', 'cover image'],
         ['Page count', 'pages', 'pages'], ['Rating', 'rating', 'rating'], ['Finished date', 'date', 'date finished']
       ].map(([displayName, key, value]) => ({ type: 'property', displayName: `${displayName} property`, key: `${key}-property`, default: `note.${value}` }))
         .concat([{ type: 'toggle', displayName: 'Load remote cover images', key: 'allow-remote-covers', default: false }])
-    };
-    this.registerBasesView(VIEW_TYPE, registration);
-    // Keep existing .base files working after the view type was renamed.
-    this.registerBasesView(LEGACY_VIEW_TYPE, {
-      ...registration,
-      name: 'Oak Bookcase for Bases (existing views)',
-      factory: (controller, containerEl) => new OakBookcaseView(controller, containerEl, LEGACY_VIEW_TYPE)
     });
   }
 };
