@@ -7,7 +7,7 @@
   --db-walnut-back: none;
   --db-polish-top: linear-gradient(180deg, rgb(255 236 206 / .34) 0 1px, rgb(255 236 206 / .1) 2px, transparent 40%, rgb(0 0 0 / .22) 100%);
   --gilt: #d6bb85;
-  --db-sans: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --db-sans: var(--font-interface, sans-serif);
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
@@ -17,17 +17,17 @@
 }
 .dream-bookcase * { box-sizing: border-box; }
 .dream-bookcase button, .dream-bookcase h2, .dream-bookcase h3, .dream-bookcase p { font-family: var(--db-sans); }
-.db-room { width: min(100%, 1500px); margin: auto; padding: 26px clamp(12px, 3vw, 42px) 54px; }
-.db-header { display: flex; align-items: baseline; gap: 16px; padding: 0 5px 21px; margin-bottom: 30px; border-bottom: 1px solid #49433e; }
-.db-header h2 { order: 1; margin: 0; font: 600 clamp(23px, 2.5vw, 30px)/1.15 var(--db-sans); letter-spacing: -.025em; }
-.db-eyebrow { order: 2; color: #aaa096; font-size: 10px; font-weight: 650; letter-spacing: .16em; }
-.db-subtitle { order: 3; margin-left: auto; color: #a49b90; font-size: 11px; font-variant-numeric: tabular-nums; }
+.dream-bookcase-room { width: min(100%, 1500px); margin: auto; padding: 26px clamp(12px, 3vw, 42px) 54px; }
+.dream-bookcase-header { display: flex; align-items: baseline; gap: 16px; padding: 0 5px 21px; margin-bottom: 30px; border-bottom: 1px solid #49433e; }
+.dream-bookcase-header h2 { order: 1; margin: 0; font: 600 clamp(23px, 2.5vw, 30px)/1.15 var(--db-sans); letter-spacing: -.025em; }
+.dream-bookcase-eyebrow { order: 2; color: #aaa096; font-size: 10px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+.dream-bookcase-subtitle { order: 3; margin-left: auto; color: #a49b90; font-size: 11px; font-variant-numeric: tabular-nums; }
 /* ── Carcass ────────────────────────────────────────────────────────────
-   .db-case       stiles (vertical-grain sides, visible as the case's side padding)
-   ├ .db-top      cap (overhanging top) → bed (cove moulding) → rail (frieze)
-   ├ .db-interior back panel; holds every .db-shelf-section
-   └ .db-base     base rail + toe, closes the case */
-.db-case {
+   .dream-bookcase-case       stiles (vertical-grain sides, visible as the case's side padding)
+   ├ .dream-bookcase-top      cap (overhanging top) → bed (cove moulding) → rail (frieze)
+   ├ .dream-bookcase-interior back panel; holds every .dream-bookcase-shelf-section
+   └ .dream-bookcase-base     base rail + toe, closes the case */
+.dream-bookcase-case {
   --db-stile: 28px;
   --db-overhang: 12px;
   position: relative;
@@ -43,8 +43,8 @@
     #3a2619;
   box-shadow: 0 24px 40px -10px rgb(0 0 0 / .55), 0 4px 10px rgb(0 0 0 / .3);
 }
-.db-top { position: relative; z-index: 4; margin: 0 calc(-1 * (var(--db-stile) + var(--db-overhang))); }
-.db-top-cap {
+.dream-bookcase-top { position: relative; z-index: 4; margin: 0 calc(-1 * (var(--db-stile) + var(--db-overhang))); }
+.dream-bookcase-top-cap {
   height: 22px;
   border-radius: 3px 3px 2px 2px;
   background:
@@ -54,7 +54,7 @@
     #3d281b;
   box-shadow: 0 1px 0 rgb(0 0 0 / .55), 0 6px 9px -2px rgb(0 0 0 / .5);
 }
-.db-top-bed {
+.dream-bookcase-top-bed {
   height: 9px;
   margin: 0 calc(var(--db-overhang) - 5px);
   background:
@@ -62,7 +62,7 @@
     var(--db-walnut-h-alt) -300px -60px / 1200px 220px,
     #33221a;
 }
-.db-top-rail {
+.dream-bookcase-top-rail {
   height: 36px;
   margin: 0 var(--db-overhang);
   background:
@@ -71,7 +71,7 @@
     #3d281b;
   box-shadow: 0 10px 14px -4px rgb(0 0 0 / .6);
 }
-.db-interior {
+.dream-bookcase-interior {
   position: relative;
   z-index: 1;
   flex: 1 1 auto;
@@ -86,7 +86,7 @@
     inset -12px 0 16px -8px rgb(0 0 0 / .7),
     inset 0 16px 22px -10px rgb(0 0 0 / .75);
 }
-.db-base {
+.dream-bookcase-base {
   position: relative;
   z-index: 3;
   flex: 0 0 auto;
@@ -100,12 +100,12 @@
     #3a261a;
   box-shadow: 0 20px 28px -6px rgb(0 0 0 / .6), 0 3px 4px rgb(0 0 0 / .4);
 }
-.db-shelf-section {
+.dream-bookcase-shelf-section {
   position: relative;
   min-height: 262px;
   padding: 36px 14px 18px;
 }
-.db-shelf-label {
+.dream-bookcase-shelf-label {
   position: absolute;
   top: 12px; left: 16px;
   max-width: calc(100% - 40px);
@@ -115,27 +115,27 @@
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.db-books { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 0; min-height: 224px; overflow: visible; padding: 0 3px; }
+.dream-bookcase-books { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 0; min-height: 224px; overflow: visible; padding: 0 3px; }
 /* ── Book ───────────────────────────────────────────────────────────────
    Per-book vars from bookLook(): --db-height --db-gap --db-depth --db-occlude --db-tex
    --db-tex-size --db-tex-pos --db-tex-strength --db-spec --db-sheen --db-wear --db-fade
-   --db-shoulder; binding class db-bind-{cloth|leather|paper}. Pull vars on the root:
+   --db-shoulder; binding class dream-bookcase-bind-{cloth|leather|paper}. Pull vars on the root:
    --db-pull-z --db-yaw --db-pivot --db-lift (PULL in main.js).
 
-   button.db-book            fixed slot: hit area, focus target, perspective for the book
-   ├ .db-book-slot           dark void + cast shadow, shown while the book is pulled
-   └ .db-book-body           the physical book (preserve-3d) — slides out, then swivels
-     ├ .db-spine             convex spine face; layer stack below
-     ├ .db-spine-shoulder ×2 rolled joint: facets at 30° and 60° off the spine's right edge
-     └ .db-cover-side        front board, hinged at the shoulder's end, rotated 90° into the shelf
+   button.dream-bookcase-book            fixed slot: hit area, focus target, perspective for the book
+   ├ .dream-bookcase-book-slot           dark void + cast shadow, shown while the book is pulled
+   └ .dream-bookcase-book-body           the physical book (preserve-3d) — slides out, then swivels
+     ├ .dream-bookcase-spine             convex spine face; layer stack below
+     ├ .dream-bookcase-spine-shoulder ×2 rolled joint: facets at 30° and 60° off the spine's right edge
+     └ .dream-bookcase-cover-side        front board, hinged at the shoulder's end, rotated 90° into the shelf
 
    Spine layers (bottom → top):
-   0 cloth colour                    1 .db-spine-art  blurred cover
-   2 .db-spine-scrim (ink-adaptive)  3 ::before       linen weave
-   4 .db-spine-bands (leather/rules) 5 .db-spine-title
-   6 .db-spine-glint (hover light)   7 .db-spine-light convex falloff, shoulders, head/tail, fade
+   0 cloth colour                    1 .dream-bookcase-spine-art  blurred cover
+   2 .dream-bookcase-spine-scrim (ink-adaptive)  3 ::before       linen weave
+   4 .dream-bookcase-spine-bands (leather/rules) 5 .dream-bookcase-spine-title
+   6 .dream-bookcase-spine-glint (hover light)   7 .dream-bookcase-spine-light convex falloff, shoulders, head/tail, fade
    8 ::after edge wear */
-.db-book {
+.dream-bookcase-book {
   --db-ink: #f6f1e7;
   --db-ink-shadow: 0 0 1px rgb(0 0 0 / .55), 0 1px 2px rgb(0 0 0 / .4);
   --db-round: .3;
@@ -166,8 +166,8 @@
   /* Stay above neighbours until the book has fully slid back in. */
   transition: z-index 0s linear .54s;
 }
-.db-book:hover, .db-book:focus-visible { z-index: 6; transition-delay: 0s; }
-.db-book-accessible-name {
+.dream-bookcase-book:hover, .dream-bookcase-book:focus-visible { z-index: 6; transition-delay: 0s; }
+.dream-bookcase-book-accessible-name {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -178,17 +178,17 @@
   white-space: nowrap;
   border: 0;
 }
-.db-bind-cloth { --db-round: .3; }
-.db-bind-paper { --db-round: .22; --db-radius: 2px 2px 1.5px 1.5px / 3px 3px 2px 2px; }
-.db-bind-leather { --db-round: .4; --db-radius: 4px 4px 3px 3px / 6px 6px 3px 3px; }
-.db-book[data-ink="dark"] {
+.dream-bookcase-bind-cloth { --db-round: .3; }
+.dream-bookcase-bind-paper { --db-round: .22; --db-radius: 2px 2px 1.5px 1.5px / 3px 3px 2px 2px; }
+.dream-bookcase-bind-leather { --db-round: .4; --db-radius: 4px 4px 3px 3px / 6px 6px 3px 3px; }
+.dream-bookcase-book[data-ink="dark"] {
   --db-ink: #1a1714;
   --db-ink-shadow: 0 1px 0 rgba(255,255,255,.28);
 }
 /* The physical book. Pivot sits on the spine's left edge, a little behind the face, where
    the book bears on its left neighbour once it has cleared the slot.
    Return: swivel back square first, then slide home (it could not re-enter while yawed). */
-.db-book-body {
+.dream-bookcase-book-body {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -201,15 +201,15 @@
     translate .3s cubic-bezier(.4, 0, .2, 1) .2s;
 }
 /* Out: slide straight out first, then the swivel follows once the book clears its neighbours. */
-.db-book:hover .db-book-body,
-.db-book:focus-visible .db-book-body {
+.dream-bookcase-book:hover .dream-bookcase-book-body,
+.dream-bookcase-book:focus-visible .dream-bookcase-book-body {
   translate: 0 calc(var(--db-lift, 2px) * -1) var(--db-pull-z, 34px);
   rotate: y calc(var(--db-yaw, 17deg) * -1);
   transition:
     translate .34s cubic-bezier(.25, .7, .3, 1),
     rotate .42s cubic-bezier(.3, .55, .25, 1) .1s;
 }
-.db-spine {
+.dream-bookcase-spine {
   position: absolute;
   inset: 0;
   isolation: isolate;
@@ -217,7 +217,7 @@
   border-radius: var(--db-radius);
   background: var(--db-cloth);
   backface-visibility: hidden;
-  /* Soft rim only: the rounding is carried by .db-spine-light and the shoulder facets. */
+  /* Soft rim only: the rounding is carried by .dream-bookcase-spine-light and the shoulder facets. */
   box-shadow:
     inset 0 0 0 .5px rgb(0 0 0 / .16),
     2px 0 3px -1px rgb(0 0 0 / .42),
@@ -226,17 +226,17 @@
   transition: box-shadow .3s ease .18s;
 }
 /* Pulled: no cast shadow to the right — it would paint over the book's own shoulder. */
-.db-book:hover .db-spine, .db-book:focus-visible .db-spine {
+.dream-bookcase-book:hover .dream-bookcase-spine, .dream-bookcase-book:focus-visible .dream-bookcase-spine {
   box-shadow:
     inset 0 0 0 .5px rgb(0 0 0 / .16),
     -1px 0 2px rgb(0 0 0 / .28),
     0 1px 0 rgb(0 0 0 / .42);
   transition-delay: 0s;
 }
-.db-book:focus-visible .db-spine { outline: 2px solid #edcf97; outline-offset: 2px; }
+.dream-bookcase-book:focus-visible .dream-bookcase-spine { outline: 2px solid #edcf97; outline-offset: 2px; }
 /* Vacated slot: the dark cavity the book came out of, plus the pulled book's shadow falling
    right and down onto its neighbour. Sits under the body, so it only shows where uncovered. */
-.db-book-slot {
+.dream-bookcase-book-slot {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -245,10 +245,10 @@
   opacity: 0;
   transition: opacity .28s ease .22s;
 }
-.db-book:hover .db-book-slot, .db-book:focus-visible .db-book-slot { opacity: 1; transition-delay: 0s; }
+.dream-bookcase-book:hover .dream-bookcase-book-slot, .dream-bookcase-book:focus-visible .dream-bookcase-book-slot { opacity: 1; transition-delay: 0s; }
 /* Front board. Edge-on (and backface-culled) at rest; the yaw turns a sliver toward the eye.
    The mask stops it where the right-hand neighbour's spine would hide it (--db-occlude). */
-.db-cover-side {
+.dream-bookcase-cover-side {
   position: absolute;
   top: 0;
   left: 100%;
@@ -261,13 +261,14 @@
   transform: translate3d(calc(var(--db-shoulder, 3px) * 1.366), 0, calc(var(--db-shoulder, 3px) * -1.366)) rotateY(90deg);
   backface-visibility: hidden;
   background-color: var(--db-cloth);
+  background-image: var(--db-art);
   background-size: cover;
   background-position: left center;
   -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--db-occlude, 48px) - 1px), transparent var(--db-occlude, 48px));
   mask-image: linear-gradient(90deg, #000 calc(var(--db-occlude, 48px) - 1px), transparent var(--db-occlude, 48px));
 }
-.db-book:last-child .db-cover-side { --db-occlude: var(--db-depth, 140px); -webkit-mask-image: none; mask-image: none; }
-.db-cover-side::before {
+.dream-bookcase-book:last-child .dream-bookcase-cover-side { --db-occlude: var(--db-depth, 140px); -webkit-mask-image: none; mask-image: none; }
+.dream-bookcase-cover-side::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -276,11 +277,11 @@
   mix-blend-mode: overlay;
   opacity: var(--db-tex-strength, .4);
 }
-.db-book-has-cover .db-cover-side::before { opacity: calc(var(--db-tex-strength, .3) * .6); }
+.dream-bookcase-book-has-cover .dream-bookcase-cover-side::before { opacity: calc(var(--db-tex-strength, .3) * .6); }
 /* Board faces away from the upper-left light: overall shade, the hinge groove right where the
    shoulder meets the board (soft trough, then a faint lit lip on the board edge), and contact
    shadow deepening toward the neighbour. */
-.db-cover-side::after {
+.dream-bookcase-cover-side::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -297,7 +298,7 @@
 /* Shoulder facets: the spine cloth rolling over into the joint. Each is a flat leaf (no nesting,
    so the texture pseudo-element stays coplanar); the outer one is placed at the inner's end.
    Shade steps down from the spine's right edge toward the board, so the turn reads as a roll. */
-.db-spine-shoulder {
+.dream-bookcase-spine-shoulder {
   position: absolute;
   top: 0;
   left: 100%;
@@ -310,11 +311,11 @@
   backface-visibility: hidden;
   background: var(--db-cloth);
 }
-.db-shoulder-inner { transform: rotateY(30deg); }
-.db-shoulder-outer {
+.dream-bookcase-shoulder-inner { transform: rotateY(30deg); }
+.dream-bookcase-shoulder-outer {
   transform: translate3d(calc(var(--db-shoulder, 3px) * .866), 0, calc(var(--db-shoulder, 3px) * -.5)) rotateY(60deg);
 }
-.db-spine-shoulder::before {
+.dream-bookcase-spine-shoulder::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -323,7 +324,7 @@
   mix-blend-mode: overlay;
   opacity: var(--db-tex-strength, .4);
 }
-.db-spine-shoulder::after {
+.dream-bookcase-spine-shoulder::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -331,22 +332,23 @@
     linear-gradient(180deg, rgb(255 246 230 / .08) 0, transparent 6px, transparent calc(100% - 16px), rgb(0 0 0 / .26)),
     var(--db-shade);
 }
-.db-shoulder-inner {
+.dream-bookcase-shoulder-inner {
   --db-shade: linear-gradient(90deg, rgb(0 0 0 / calc(var(--db-round) * .95)), rgb(0 0 0 / calc(var(--db-round) * 1.15)));
 }
-.db-shoulder-outer {
+.dream-bookcase-shoulder-outer {
   --db-shade: linear-gradient(90deg, rgb(0 0 0 / calc(var(--db-round) * 1.15)), rgb(0 0 0 / calc(var(--db-round) * 1.45)));
 }
-.db-spine-art {
+.dream-bookcase-spine-art {
   position: absolute;
   z-index: 1;
   inset: -14px;
+  background-image: var(--db-art);
   background-size: cover;
   background-position: center;
   filter: blur(8px) saturate(.88) contrast(1.04);
   transform: scale(1.04);
 }
-.db-spine-scrim {
+.dream-bookcase-spine-scrim {
   position: absolute;
   z-index: 2;
   inset: 0;
@@ -355,7 +357,7 @@
 }
 /* Binding surface: generated linen weave from textureFor(), offset per book. Same cloth on every
    spine, including cover-derived jackets (weaker there so the art still reads). */
-.db-spine::before {
+.dream-bookcase-spine::before {
   content: '';
   position: absolute;
   z-index: 3;
@@ -367,9 +369,9 @@
   mix-blend-mode: overlay;
   opacity: var(--db-tex-strength, .4);
 }
-.db-bind-leather .db-spine::before { mix-blend-mode: soft-light; opacity: calc(var(--db-tex-strength, .3) * 1.2); }
+.dream-bookcase-bind-leather .dream-bookcase-spine::before { mix-blend-mode: soft-light; opacity: calc(var(--db-tex-strength, .3) * 1.2); }
 /* Swivelled toward the upper-left light, the convex face's highlight swells a little. */
-.db-spine-glint {
+.dream-bookcase-spine-glint {
   position: absolute;
   z-index: 6;
   inset: 0;
@@ -380,16 +382,16 @@
   opacity: 0;
   transition: opacity .26s ease;
 }
-.db-book:hover .db-spine-glint, .db-book:focus-visible .db-spine-glint { opacity: 1; transition: opacity .4s ease .1s; }
+.dream-bookcase-book:hover .dream-bookcase-spine-glint, .dream-bookcase-book:focus-visible .dream-bookcase-spine-glint { opacity: 1; transition: opacity .4s ease .1s; }
 /* Raised bands on leather; blind-stamped gilt rules on some cloth. */
-.db-spine-bands { position: absolute; z-index: 4; inset: 0; pointer-events: none; background-repeat: no-repeat; }
-.db-bind-leather .db-spine-bands {
+.dream-bookcase-spine-bands { position: absolute; z-index: 4; inset: 0; pointer-events: none; background-repeat: no-repeat; }
+.dream-bookcase-bind-leather .dream-bookcase-spine-bands {
   --band: linear-gradient(180deg, transparent 0, rgb(0 0 0 / .4) 1px, rgb(255 238 214 / .26) 2.5px, rgb(255 238 214 / .1) 4px, rgb(0 0 0 / .5) 6px, transparent 7.5px);
   background-image: var(--band), var(--band), var(--band), var(--band);
   background-size: 100% 8px;
   background-position: 0 9%, 0 18%, 0 82%, 0 91%;
 }
-.db-has-rules .db-spine-bands {
+.dream-bookcase-has-rules .dream-bookcase-spine-bands {
   --rule: linear-gradient(180deg, rgb(222 196 142 / .78) 0 1px, rgb(0 0 0 / .25) 1px 1.5px, transparent 1.5px 3px, rgb(222 196 142 / .78) 3px 4px, rgb(0 0 0 / .25) 4px 4.5px);
   background-image: var(--rule), var(--rule);
   background-size: calc(100% - 6px) 5px;
@@ -399,7 +401,7 @@
    shoulder roll-off at the left, a broad soft highlight, gradual fall toward the right shoulder,
    whose shade matches the inner shoulder facet so face → shoulder → board reads as one curve.
    No hard edge lines. Plus the rounded head cap catching light, tail shade, and sun-fade. */
-.db-spine-light {
+.dream-bookcase-spine-light {
   position: absolute;
   z-index: 7;
   inset: 0;
@@ -425,7 +427,7 @@
       rgb(0 0 0 / calc(var(--db-round) * .95)) 100%);
 }
 /* Edge wear: rubbed head/tail and rounded corners, strength per book. */
-.db-spine::after {
+.dream-bookcase-spine::after {
   content: '';
   position: absolute;
   z-index: 8;
@@ -439,7 +441,7 @@
     linear-gradient(180deg, rgb(255 244 224 / .55) 0, transparent 3px),
     linear-gradient(0deg, rgb(255 244 224 / .4) 0, transparent 2.5px);
 }
-.db-spine-title {
+.dream-bookcase-spine-title {
   position: absolute;
   z-index: 5;
   inset: 16px 0;
@@ -448,7 +450,7 @@
   justify-content: center;
   pointer-events: none;
 }
-.db-spine-title span {
+.dream-bookcase-spine-title span {
   display: block;
   max-height: 100%;
   max-width: calc(100% - 14px);
@@ -466,21 +468,21 @@
   -webkit-font-smoothing: antialiased;
   font-kerning: normal;
 }
-.db-book-wide .db-spine-title span {
+.dream-bookcase-book-wide .dream-bookcase-spine-title span {
   white-space: normal;
   overflow-wrap: anywhere;
   text-overflow: clip;
   font-size: 12px;
   letter-spacing: .04em;
 }
-.db-bind-leather .db-spine-title, .db-has-rules .db-spine-title { inset: 22% 0; }
+.dream-bookcase-bind-leather .dream-bookcase-spine-title, .dream-bookcase-has-rules .dream-bookcase-spine-title { inset: 22% 0; }
 /* Leather titles read as gilt stamped into the hide. */
-.db-bind-leather[data-ink="light"] {
+.dream-bookcase-bind-leather[data-ink="light"] {
   --db-ink: #e2c88f;
   --db-ink-shadow: 0 -.5px 0 rgb(0 0 0 / .65), 0 .5px 0 rgb(255 238 200 / .18);
 }
 /* Fixed shelf, housed between the stiles. Front edge = polished walnut, cut from a per-shelf offset. */
-.db-shelf-board {
+.dream-bookcase-shelf-board {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 18px;
@@ -492,7 +494,7 @@
   box-shadow: 0 1px 0 rgb(0 0 0 / .6), 0 9px 12px -3px rgb(0 0 0 / .6);
 }
 /* Contact shadow where books meet the shelf top. */
-.db-shelf-board::before {
+.dream-bookcase-shelf-board::before {
   content: '';
   position: absolute;
   left: 0; right: 0; bottom: 100%;
@@ -500,40 +502,40 @@
   background: linear-gradient(0deg, rgb(0 0 0 / .45), transparent);
   pointer-events: none;
 }
-.db-empty { padding: 70px 20px; color: #d2c0a7; text-align: center; font-size: 13px; }
-.db-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 32px; background: rgba(13,11,10,.83); backdrop-filter: blur(12px); }
-.db-selection { display: grid; grid-template-columns: minmax(220px, 330px) minmax(220px, 340px); gap: clamp(24px, 5vw, 82px); align-items: center; width: min(790px, 100%); perspective: 1400px; }
-.db-selected-book { position: relative; width: 100%; aspect-ratio: 2 / 3; transform-style: preserve-3d; filter: drop-shadow(18px 24px 25px rgba(0,0,0,.55)); }
-.db-selected-cover { position: absolute; inset: 0; border-radius: 3px 8px 8px 3px; }
-.db-selected-cover { z-index: 2; transform-origin: left center; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; padding: 30px; border-left: 10px solid rgba(0,0,0,.26); background-size: cover; background-position: center; background-color: var(--db-cloth); color: #f2dfb9; box-shadow: inset 4px 0 7px rgba(255,255,255,.12), 3px 3px 8px rgba(0,0,0,.35); }
-.db-cover-title { font: 600 26px/1.12 var(--db-sans); letter-spacing: -.015em; }.db-cover-author { margin-top: 18px; font: 500 13px/1.3 var(--db-sans); letter-spacing: .02em; }
-.db-selection-eyebrow { color: #bca785; font: 600 10px var(--db-sans); letter-spacing: .21em; }
-.db-selection-meta h3 { margin: 19px 0 12px; color: #f1e9dc; font: 600 clamp(26px,3.2vw,38px)/1.1 var(--db-sans); letter-spacing: -.02em; }
-.db-selection-meta p { margin: 0 0 32px; color: #c8b7a0; font: 400 16px/1.4 var(--db-sans); }
-.db-selection-rating { display: flex; align-items: baseline; gap: 17px; margin: -12px 0 28px; }
-.db-selection-rating span { color: #bca785; font: 600 9px var(--db-sans); letter-spacing: .17em; }
-.db-selection-rating strong { color: #efd7a9; font: 600 16px var(--db-sans); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.db-selection-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.db-selection-actions button { border: 1px solid rgba(233,219,197,.3); border-radius: 4px; padding: 11px 15px; font: 500 12px var(--db-sans); cursor: pointer; }
-.db-open-note { background: #ead9bb !important; color: #2d211a !important; }
-.db-return-shelf { background: transparent !important; color: #ead9bb !important; }
-.db-selection-actions button:focus-visible { outline: 2px solid #ead9bb; outline-offset: 3px; }
+.dream-bookcase-empty { padding: 70px 20px; color: #d2c0a7; text-align: center; font-size: 13px; }
+.dream-bookcase-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 32px; background: rgba(13,11,10,.83); backdrop-filter: blur(12px); }
+.dream-bookcase-selection { display: grid; grid-template-columns: minmax(220px, 330px) minmax(220px, 340px); gap: clamp(24px, 5vw, 82px); align-items: center; width: min(790px, 100%); perspective: 1400px; }
+.dream-bookcase-selected-book { position: relative; width: 100%; aspect-ratio: 2 / 3; transform-style: preserve-3d; filter: drop-shadow(18px 24px 25px rgba(0,0,0,.55)); }
+.dream-bookcase-selected-cover { position: absolute; inset: 0; border-radius: 3px 8px 8px 3px; }
+.dream-bookcase-selected-cover { z-index: 2; transform-origin: left center; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; padding: 30px; border-left: 10px solid rgba(0,0,0,.26); background-image: var(--db-cover-image); background-size: cover; background-position: center; background-color: var(--db-cloth); color: #f2dfb9; box-shadow: inset 4px 0 7px rgba(255,255,255,.12), 3px 3px 8px rgba(0,0,0,.35); }
+.dream-bookcase-cover-title { font: 600 26px/1.12 var(--db-sans); letter-spacing: -.015em; }.dream-bookcase-cover-author { margin-top: 18px; font: 500 13px/1.3 var(--db-sans); letter-spacing: .02em; }
+.dream-bookcase-selection-eyebrow { color: #bca785; font: 600 10px var(--db-sans); letter-spacing: .21em; text-transform: uppercase; }
+.dream-bookcase-selection-meta h3 { margin: 19px 0 12px; color: #f1e9dc; font: 600 clamp(26px,3.2vw,38px)/1.1 var(--db-sans); letter-spacing: -.02em; }
+.dream-bookcase-selection-meta p { margin: 0 0 32px; color: #c8b7a0; font: 400 16px/1.4 var(--db-sans); }
+.dream-bookcase-selection-rating { display: flex; align-items: baseline; gap: 17px; margin: -12px 0 28px; }
+.dream-bookcase-selection-rating span { color: #bca785; font: 600 9px var(--db-sans); letter-spacing: .17em; text-transform: uppercase; }
+.dream-bookcase-selection-rating strong { color: #efd7a9; font: 600 16px var(--db-sans); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.dream-bookcase-selection-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.dream-bookcase-selection-actions button { border: 1px solid rgba(233,219,197,.3); border-radius: 4px; padding: 11px 15px; font: 500 12px var(--db-sans); cursor: pointer; }
+.dream-bookcase-open-note { background: #ead9bb !important; color: #2d211a !important; }
+.dream-bookcase-return-shelf { background: transparent !important; color: #ead9bb !important; }
+.dream-bookcase-selection-actions button:focus-visible { outline: 2px solid #ead9bb; outline-offset: 3px; }
 @media (max-width: 650px) {
-  .db-room { padding: 16px 8px; }.db-header { gap: 9px; }.db-eyebrow { display: none; }
-  .db-case { --db-stile: 16px; --db-overhang: 6px; }
-  .db-shelf-section { padding-left: 4px; padding-right: 4px; }
-  .db-base { height: 48px; }
-  .db-overlay { padding: 20px; }
-  .db-selection { grid-template-columns: minmax(0, 1fr); gap: 25px; width: min(360px, 100%); }
-  .db-selected-book { width: min(210px, 60vw); margin: auto; }
-  .db-selection-meta h3 { margin-top: 10px; }
+  .dream-bookcase-room { padding: 16px 8px; }.dream-bookcase-header { gap: 9px; }.dream-bookcase-eyebrow { display: none; }
+  .dream-bookcase-case { --db-stile: 16px; --db-overhang: 6px; }
+  .dream-bookcase-shelf-section { padding-left: 4px; padding-right: 4px; }
+  .dream-bookcase-base { height: 48px; }
+  .dream-bookcase-overlay { padding: 20px; }
+  .dream-bookcase-selection { grid-template-columns: minmax(0, 1fr); gap: 25px; width: min(360px, 100%); }
+  .dream-bookcase-selected-book { width: min(210px, 60vw); margin: auto; }
+  .dream-bookcase-selection-meta h3 { margin-top: 10px; }
 }
 /* Reduced motion: the book stays seated; hover/focus is signalled by the static glint and the
    focus ring only. */
 @media (prefers-reduced-motion: reduce) {
-  .db-book, .db-spine, .db-spine-glint, .db-book-slot, .db-selected-cover { animation: none !important; transition: none !important; }
-  .db-book-body,
-  .db-book:hover .db-book-body,
-  .db-book:focus-visible .db-book-body { translate: none; rotate: none; transition: none !important; }
-  .db-book:hover .db-book-slot, .db-book:focus-visible .db-book-slot { opacity: 0; }
+  .dream-bookcase-book, .dream-bookcase-spine, .dream-bookcase-spine-glint, .dream-bookcase-book-slot, .dream-bookcase-selected-cover { animation: none !important; transition: none !important; }
+  .dream-bookcase-book-body,
+  .dream-bookcase-book:hover .dream-bookcase-book-body,
+  .dream-bookcase-book:focus-visible .dream-bookcase-book-body { translate: none; rotate: none; transition: none !important; }
+  .dream-bookcase-book:hover .dream-bookcase-book-slot, .dream-bookcase-book:focus-visible .dream-bookcase-book-slot { opacity: 0; }
 }
