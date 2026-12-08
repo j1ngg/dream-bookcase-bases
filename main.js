@@ -470,7 +470,6 @@ class OakBookcaseView extends BasesView {
       cover.createDiv({ cls: 'oak-bookcase-cover-author', text: author });
     }
     const meta = scene.createDiv({ cls: 'oak-bookcase-selection-meta' });
-    meta.createDiv({ cls: 'oak-bookcase-selection-eyebrow', text: 'SELECTED VOLUME' });
     meta.createEl('h3', { text: title });
     if (author) meta.createEl('p', { text: author });
     if (rating && rating !== 'null') {
@@ -494,7 +493,7 @@ class OakBookcaseView extends BasesView {
       book.animate([
         { transform: `translate(${dx}px, ${dy}px) scale(${Math.max(.08, rect.width / box.width)}, ${Math.max(.1, rect.height / box.height)}) rotateY(-68deg)`, opacity: .55 },
         { transform: 'translate(0, 0) scale(1) rotateY(0)', opacity: 1 }
-      ], { duration: 560, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      ], { duration: 260, easing: 'cubic-bezier(.16, 1, .3, 1)' });
     }
     open.focus();
   }
